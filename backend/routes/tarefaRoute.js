@@ -9,8 +9,14 @@ router.post("/", async(req, res)=>{
     try {
         const { content } = req.body;
 
-        if(!content){
-            return res.status(400).json({message:"Content veio vazio"});
+        if (
+            typeof content !== "string" ||
+            !content.trim() ||
+            content.length > 200
+        ) {
+            return res.status(400).json({
+                message: "Tarefa inválida. Digite entre 1 e 200 caracteres."
+            });
         }
 
         const [novaTarefa] = await db
